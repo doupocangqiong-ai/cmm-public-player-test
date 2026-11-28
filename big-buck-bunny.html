@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Big Buck Bunny — Blender Foundation</title>
+  <meta property="og:title" content="Big Buck Bunny">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg">
+  <meta name="description" content="Big Buck Bunny, an open animated short by the Blender Foundation.">
+</head>
+<body>
+  <main>
+    <h1>Big Buck Bunny</h1>
+    <p>Big Buck Bunny, an open animated short by the Blender Foundation.</p>
+    <video id="film" width="640" height="360" controls muted playsinline
+           title="Big Buck Bunny" poster="https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg"></video>
+    <p>© 2008 Blender Foundation | www.bigbuckbunny.org.
+      Film and original poster under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+      HLS test stream hosted by Mux.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+  <script>
+    const film = document.getElementById('film');
+    const manifest = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+    if (window.Hls && Hls.isSupported()) {
+      const player = new Hls();
+      player.on(Hls.Events.MEDIA_ATTACHED, () => player.loadSource(manifest));
+      player.attachMedia(film);
+    } else if (film.canPlayType('application/vnd.apple.mpegurl')) {
+      film.src = manifest;
+    }
+  </script>
+</body>
+</html>
